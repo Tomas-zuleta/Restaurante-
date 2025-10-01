@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurante El Gordo</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body>
+
+    <header>
+      <nav class="menu">
+        <ul>
+          <img src="imagenes/logo.png" class="logo" alt="logo restaurante">
+          <li><a href="restaurante.html">Inicio </a></li>
+          <li><a href="platosfuertes.html">Platos fuertes </a></li>
+          <li><a href="platosespeciales.html">Platos especiales</a></li>
+          <li><a href="postres.html">Postres</a></li>
+           <li><a href="historia.html">Historia</a></li>
+
+        </ul>
+      </nav>
+    </header>
+
+    <!-- 🔥 Bloque de slogans rotativos -->
+    <div class="card rotator">
+      <h2>Lo que nos define</h2>
+
+      <div class="display" id="rotatingSlogan" aria-live="polite">
+        Cargando...
+      </div>
+
+
+
+      <div class="controls">
+        <button class="control-btn" id="prevBtn">Anterior</button>
+        <button class="control-btn" id="toggleBtn">Pausar</button>
+        <button class="control-btn" id="nextBtn">Siguiente</button>
+      </div>
+    </div>
+    <!-- 🔥 Fin bloque slogans -->
+
+    <section class="galeria">
+      <div class="Container-tarjetas">
+        <div class="tarjeta"> 
+            <img src="imagenes/carne.png" alt="plato1">
+             <h3>Corte de carne 3/4</h3>
+            <p>Un corte de carne 3/4 es ideal para quienes prefieren la carne bien cocida, sin que llegue a estar completamente seca, pero evitando cualquier rastro de sangre.</p>
+            <br>
+            <p>$30.000 COP</p>
+         </div>
+
+        <div class="tarjeta">
+          <img src="imagenes/camores.png" alt="plato2">
+          <h3>Camarones con Pasta</h3>
+          <p>No es una sopa ni un estofado, sino un plato principal donde los camarones se cocinan y se mezclan con una salsa ligera y aromática.</p>
+          <br>
+          <p>$20.000 COP</p>
+        </div>
+
+        <div class="tarjeta">
+          <img src="imagenes/zanahoria.png" alt="plato3">
+          <h3>Puré de papa con carne guisada</h3>
+          <p>Un plato sustancioso y completo, donde cada bocado mezcla todos los ingredientes, creando una explosión de sabores en la boca.</p>
+          <br>
+          <p>$30.000 COP</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="presentacion">
+      <div class="presentacion-img">
+        <img src="imagenes/logo.png" alt="logo">
+      </div>
+
+      <div class="presentacion-texto">
+        <h2>Restaurante El Gordo</h2>
+        <p>"El Gordo es un restaurante donde se reflejan los platos colombianos más ricos, deliciosos y provocativos de nuestra tierra.”</p>
+      </div>
+    </section>
+    
+    <section class="presentacion">
+      <div class="presentacion-img">
+        <img src="imagenes/primer-local.png" alt="restaurante">
+      </div>
+      
+      <div class="presentacion-texto">
+          <h2>Un poco de nosotros</h2>
+          <p>Empezamos este proyecto un 9 de julio del 1948, en una casa ubicada en el Pueblito Paisa. Con el tiempo fuimos creciendo y abriendo nuevas sedes. Hoy queremos que nuestra web acerque nuestros sabores a todos los comensales.</p>
+      </div>
+    </section>
+
+    <section>
+   
+        <article>
+          <div class="art-cont">
+            <h2>¿Dónde estamos ubicados?</h2>
+            <p>Estamos en Cl 33, Cra 66B, Pueblito Paisa, Medellín</p>
+            <br>
+            <p>Horarios: De lunes a domingo de 12:00 M a 11:30PM </p>
+          </div>
+        </article>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        
+        <div class="logo-footer">
+          <img src="imagenes/logo.png" alt="logo-footer">
+        </div>
+
+        <div class="social-section">
+          <h3>Nuestras redes sociales</h3>
+          <div class="social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 Todos los derechos reservados
+      </div>
+    </footer>
+
+    <script>
+      // ========================
+      // SLOGANS ROTATIVOS
+      // ========================
+      const slogans = [
+        'Sabores que conquistan tu paladar.',
+        'Tradición colombiana en cada plato.',
+        'Comida hecha con amor y sazón.',
+        'Platos generosos, como en casa.',
+        'El Gordo: donde comer es un placer.'
+      ];
+
+      const display = document.getElementById('rotatingSlogan');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const toggleBtn = document.getElementById('toggleBtn');
+
+      let idx = 0;
+      let interval = null;
+      let paused = false;
+
+      function showIndex(i) {
+        idx = (i + slogans.length) % slogans.length;
+        display.style.opacity = 0;
+        setTimeout(() => {
+          display.textContent = slogans[idx];
+          display.style.opacity = 1;
+        }, 180);
+      }
+
+      function startRotator() {
+        stopRotator();
+        interval = setInterval(() => {
+          showIndex(idx + 1);
+        }, 3000);
+        paused = false;
+        toggleBtn.textContent = 'Pausar';
+      }
+
+      function stopRotator() {
+        if (interval) { clearInterval(interval); interval = null; }
+        paused = true;
+        toggleBtn.textContent = 'Reanudar';
+      }
+
+      prevBtn.addEventListener('click', () => { showIndex(idx - 1); });
+      nextBtn.addEventListener('click', () => { showIndex(idx + 1); });
+      toggleBtn.addEventListener('click', () => {
+        if (paused) startRotator(); else stopRotator();
+      });
+
+      showIndex(0);
+      startRotator();
+    </script>
+
+  </body>
+</html>

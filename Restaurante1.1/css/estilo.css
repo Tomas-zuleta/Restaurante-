@@ -1,0 +1,273 @@
+*{
+  padding: 0%;
+  margin: 0%;
+  max-width: 100%;
+}
+body{ font-family:Verdana, Geneva, Tahoma, sans-serif;
+   font-weight: 300;
+   background-color: white;
+}
+
+
+.presentacion {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding: 50px;
+  padding-left: 80px;
+  background:gainsboro;
+  margin-block: 5%;
+}
+
+.logo{
+  width: 100px;
+  height: 100px;
+  position: absolute;  
+  left: 30px;          
+  top: 40px;
+}
+
+.presentacion-img img {
+  width: 350px;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.presentacion-texto {
+  max-width: 600px;
+}
+
+.presentacion-texto h2 {
+  color: #0b4e755e;
+  margin-bottom: 15px;
+}
+
+.presentacion-texto p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #070707;
+}
+
+
+
+header {
+  display: flex;               
+  justify-content:center;    
+  align-items: center;          
+  padding: 15px 30px;
+  background-color: #440cdd;       
+  color: gainsboro;
+  position: 0;  
+  height: 150px;         
+  }
+
+nav ul {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+   display: flex;
+   justify-content: flex-start; 
+   text-align: right;
+
+}
+
+nav ul li{
+    display: inline-block;
+    transition: 0.4s;
+    padding: 18px 20px;
+    text-align: right;
+
+   
+}
+nav ul li  :hover{
+  background-color: 2c3e50;
+  border-radius: 8px;
+  
+}
+nav ul li a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 20px;
+      text-align: right;
+
+    }
+
+
+.galeria {
+  padding: 30px;
+  text-align: center;
+  margin-block:5% ;
+  
+}
+
+.galeria h2 {
+  font-size: 2em;
+  margin-bottom: 30px;
+  color: #000000;
+}
+.Container-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.tarjeta {
+  background: gainsboro;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s;
+  width: 350px;
+  position: relative;
+  left: 12%;
+  margin-top: 30px;
+  
+}
+.tarjeta :hover{
+ transform: scale(1.05);
+}
+.tarjeta img{
+  width:100%;
+  height: 250px;
+  object-fit: cover;
+}
+.tarjeta h3{
+  margin: 15px 0;
+  color: #000000;
+}
+.tarjeta p{
+  padding: 0 15px 20px;
+  color: #070707;
+}
+
+
+article {
+    padding: 30px;
+    background-color: #ecf0f1;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-block: 5%;
+    padding-left:85px;
+}
+
+article h2 {
+    border-bottom: solid 2px #080808;
+    color: #0c7f83;
+    margin-bottom: 15px;
+}
+
+/* articulo para el footer */
+
+ footer {
+      background: #0f0f0f;
+      color: white;
+      padding: 20px 30px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-footer {
+      height: 50px;
+      width: 90px;
+    }
+
+    .social-section {
+      flex: 1;
+      text-align: center;
+    }
+
+   
+    .social-section h3 {
+      margin: 10px 0;
+      font-size: 18px;
+      color: #108094;
+    }
+
+    
+    .social a {
+      color: white;
+      margin: 0 10px;
+      font-size: 22px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .social a:hover {
+      color: #199b0e93;
+    }
+
+    
+    .footer-bottom {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      margin-left: 80px;
+      color: #aaa;
+    }
+    /* =========================
+   ESTILO DEL SLOGAN ROTATIVO
+   ========================= */
+.card.rotator {
+  background: #ecf0f1;
+  border-radius: 15px;
+  padding: 30px;
+  max-width: 600px;
+  margin: 50px auto;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.card.rotator h2 {
+  color: #0c7f83;
+  margin-bottom: 15px;
+}
+
+.display {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #000;
+  min-height: 50px;
+  transition: opacity 0.3s ease-in-out;
+  margin-bottom: 10px;
+}
+
+.muted {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.control-btn {
+  background: #440cdd;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.control-btn:hover {
+  background: #2c0a99;
+  transform: scale(1.05);
+}
+.art-cont {
+  text-align: center; /* Centra el texto de h2 y p */
+  margin: 0 auto; /* Centra el div en el contenedor */
+  max-width: 600px; /* (opcional) limita el ancho para que no quede muy largo */
+  padding: 20px; /* agrega espacio interno */
+}
+
